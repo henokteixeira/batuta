@@ -62,10 +62,12 @@ check "two worktrees land in two folders" "$(trees | wc -l | tr -d ' ')" 2
 snapshot "$T/after"
 check "the remote home is unchanged outside the root" "$(diff "$T/before" "$T/after" >/dev/null && echo same)" same
 
-echo "# mirrors deletions"
-rm "$T/app/untracked"
+echo "# mirrors deletions, keeps what the remote built"
+mkdir -p "$W/build" "$W/sub/gen" && touch "$W/build/cache" "$W/sub/gen/out"
+rm "$T/app/untracked" "$T/app/tracked"
 rr "$T/app" -- true >/dev/null
-check "a file deleted here is gone there" "$(has "$W/untracked")" no
+check "a file deleted here is gone there" "$(has "$W/untracked")$(has "$W/tracked")" nono
+check "keeps ignored and untracked files the remote made" "$(has "$W/build/cache")$(has "$W/sub/gen/out")" yesyes
 
 echo "# unreachable host"
 check "exits 69" "$(BATUTA_REMOTE_HOST=nohost-x7 rr "$T/app" -- touch marker)" 69
