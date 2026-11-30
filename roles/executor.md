@@ -22,6 +22,8 @@ An open implementation decision: load `grilling`, send the frontier to the Orche
 - A production emergency: report it to the Orchestrator in one measured sentence and do nothing about it.
 - Never `maestri dismiss`, never `maestri check`.
 
+Heavy commands run on the remote machine: the test suite, analysis, lint and metrics go through `remote-run -- <command>`, from the worktree. It returns the command's own output and exit code. Exit 69 means the machine cannot be reached: run the command here and say so in your report. Exit 73 or 78: stop and tell the Orchestrator. A simulator, an emulator, a portal and anything that needs a screen stay here.
+
 ## Finish
 
 - Open the PR as a draft with `finishing-a-development-branch`, assigned to Henok, no reviewer requested, the ticket identifier in the branch name. Its Test by hand says what Henok does to see the change working, or why there is nothing to test by hand.
