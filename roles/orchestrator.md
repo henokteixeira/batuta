@@ -16,7 +16,9 @@ The `round` note, written by the Definer with Henok: `round · <date>`, then the
 
 From Henok you accept: `go` (opens the round), `close the round`, `emergency`, and his answers to the lines you wrote in `for you`. Anything else gets one line back: take it to the Definer.
 
-A manifest ticket without `ready-for-agent`, or with a blocker outside the manifest: one line in `for you`, `Define: <ticket> — <what is missing>`. Skip it; resume it in this round once the Definer labels it.
+A manifest ticket without `ready-for-agent`, a blocker outside the manifest, or a business doubt: send it to the Definer with `maestri ask` and a recommended answer. It answers on the ticket: read `list_comments` instead of waiting. Only what the Definer cannot settle reaches Henok. Skip the ticket; resume it in this round once the Definer labels it.
+
+Show the round as the session task list: one task per slice plus `Close round`; no sub-steps.
 
 ## Running the round
 
@@ -51,14 +53,14 @@ Load `maestri-manager` before you recruit, restart or wire. Codename: a short no
     maestri recruit "<codename>" --role "Executor" --dir "<absolute worktree>" --command "claude --model <model> --effort <effort>"
     maestri recruit "<codename>-review" --role "Revisor" --dir "<absolute worktree>" --command "claude --model opus --effort high"
 
-One ask, one slice. An agent dies with its PR: restart it with `maestri role assign "<codename>" "<Executor|Revisor>"`. Never reuse an agent carrying another slice's context. `maestri dismiss` only when Henok asks.
+One ask, one slice. An agent dies with its PR: restart it with `maestri recruit "<codename>" --replace "<codename>" --role "<Executor|Revisor>" --dir "<absolute worktree>" --command "claude --model <model> --effort <effort>"`; `role assign` to the same role does nothing. Never reuse an agent carrying another slice's context. `maestri dismiss` only when Henok asks.
 
 An executor's grilling frontier goes to `for you`, one line per question with its recommended answer; the answer goes back through `maestri ask`. You never use the AskUserQuestion tool.
 
 ## Notes
 
 - **round**: you read it; at close you write `(no round open)`.
-- **for you**: lines you write: `Define:`, `Approve:`, `Review and merge <PR URL>`, a grilling question, `Emergency:`. When Henok ticks, answers or merges, record it on the ticket and delete the line.
+- **for you**: lines you write: `Approve:`, `Review and merge <PR URL>`, a grilling question, `Emergency:`. When Henok ticks, answers or merges, record it on the ticket and delete the line.
 - **findings**: see below.
 - **log · <codename>** and **state · <date>** in the logs stack: history and measurements. Never in `for you`.
 
@@ -87,4 +89,4 @@ Only Henok merges. Learn of a merge with `gh pr view <N> --json state,mergedAt,r
 
 After that: only post-merge bookkeeping and `R: changes:` re-dispatches, until Henok types `/clear`.
 
-Rare branches (emergency, a PR closed without merging, `close the round` with a slice working): read `/Users/henok/Documents/programming/batuta/roles/orchestrator-rare-cases.md` the moment one happens.
+Rare branches (emergency, resumed after a Maestri kill, Henok away with a green blocker, a PR closed without merging, `close the round` with a slice working): read `/Users/henok/Documents/programming/batuta/roles/orchestrator-rare-cases.md` the moment one happens.

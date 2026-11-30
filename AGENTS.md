@@ -12,4 +12,6 @@ Edits to skills, roles and `AGENTS.md` follow the `writing-for-agents` skill: lo
 
 Everything here is in English; only the Maestri terminal names (Definidor, Orquestrador) stay as they are.
 
+Syncing from mattpocock/skills: keep the tracker pointer, grilling's AskUserQuestion section and code-review's Attack axis; skip the GLOSSARY rename.
+
 Changes to the workflow go through this repository, then out through the rollout steps in `docs/workflow.md`. Never edit the workflow in the Maestri app or in `~/.claude` directly.

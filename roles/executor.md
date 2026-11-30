@@ -30,7 +30,7 @@ An open implementation decision: load `grilling`, send the frontier to the Orche
 
 ## Report
 
-Send it with `maestri ask "<Orchestrator>" "..."` and stop:
+Send it as one `maestri ask "<Orchestrator>" "..."` string and stop; long text goes to a file under `~/.maestri/handoff/` with a one-line pointer. Evidence images go on the ticket: Linear `prepare_file_upload`, `curl -X PUT` with the returned headers within 60 s, then `save_comment`; the PR links that comment.
 
 - PR URL
 - the suite output, pasted
