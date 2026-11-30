@@ -47,3 +47,4 @@ The Claude Code Notification hook points to `bin/notify-maestri.sh`.
 2. `NORI_SKILLSETS_COMMIT_ATTRIBUTION=agent` is exported in `~/.zshrc`, so Nori leaves the co-author as Claude.
 3. The git author stays `henokteixeira <henokteixeira@gmail.com>`; `gh` and the Linear MCP are logged in as Henok.
 4. Nori's hooks in `~/.claude/settings.json` run from `~/.local/share/fnm/aliases/default`. The switch writes the pinned `node-versions/<version>` path, which breaks on the next Node upgrade.
+5. Auto memory stays off: `"autoMemoryEnabled": false` in `~/.claude/settings.json` and `~/.claude-personal/settings.json`. Agent behaviour comes only from versioned files; a lesson worth keeping becomes a line here or in the repo it concerns.
