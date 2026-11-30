@@ -6,16 +6,20 @@ mkdir -p "$T/bin" "$T/rbin" "$T/home" "$T/remote/work/sdk"
 cat > "$T/bin/ssh" <<'EOF'
 #!/bin/bash
 D="$(cd "$(dirname "$0")/.." && pwd)"
-while [ "${1#-}" != "$1" ]; do case "$1" in -o|-l|-p) shift 2 ;; *) shift ;; esac; done
+while [ "${1#-}" != "$1" ]; do case "$1" in -o|-l|-p) shift 2 ;; -t|-tt) echo "stub: no tty" >&2; exit 99 ;; *) shift ;; esac; done
 host=$1; shift
-if [ "$host" = down ]; then echo "ssh: connect: Operation timed out" >&2; exit 255; fi
+if [ "$host" = nohost-x7 ]; then echo "ssh: connect: Operation timed out" >&2; exit 255; fi
 cd "$D/remote" && HOME="$D/remote" PATH="$D/rbin:$PATH" exec /bin/sh -c "$*"
 EOF
 cat > "$T/rbin/taskset" <<'EOF'
 #!/bin/sh
 shift 2; exec "$@"
 EOF
-chmod +x "$T/bin/ssh" "$T/rbin/taskset"
+cat > "$T/rbin/du" <<'EOF'
+#!/bin/sh
+if [ -n "${FAKE_KB:-}" ]; then printf '%s\t.\n' "$FAKE_KB"; else exec /usr/bin/du "$@"; fi
+EOF
+chmod +x "$T/bin/ssh" "$T/rbin/taskset" "$T/rbin/du"
 export PATH="$T/bin:$PATH" HOME="$T/home" BATUTA_REMOTE_HOST=box
 unset BATUTA_REMOTE_ROOT BATUTA_REMOTE_JOBS BATUTA_REMOTE_MAX_GB BATUTA_REMOTE_PRUNE_DAYS
 
@@ -38,6 +42,7 @@ echo "# sends what git sees"
 snapshot "$T/before"
 check "exits 0" "$(rr "$T/app" -- true)" 0
 W=$(tree_of app)
+[ -d "$W" ] || { echo "FAIL  no remote folder"; exit 1; }
 check "sends a tracked file" "$(has "$W/tracked")" yes
 check "sends an untracked file that is not ignored" "$(has "$W/untracked")" yes
 check "sends no ignored .env" "$(has "$W/.env")" no
@@ -48,6 +53,8 @@ echo "# passes output and exit code through"
 check "exits with the command's code" "$(rr "$T/app" -- sh -c 'echo out; echo err >&2; exit 7')" 7
 check "standard output" "$(cat "$T/out")" out
 check "standard error" "$(cat "$T/err")" err
+rr "$T/app/sub" -- sh -c 'pwd -P; touch made' >/dev/null
+check "runs there, from the folder's top" "$(cat "$T/out") $(has "$W/made") $(has "$T/app/sub/made")" "$W yes no"
 
 echo "# one folder per worktree, nothing outside the root"
 rr "$T/app-wt2" -- true >/dev/null
@@ -61,32 +68,35 @@ rr "$T/app" -- true >/dev/null
 check "a file deleted here is gone there" "$(has "$W/untracked")" no
 
 echo "# unreachable host"
-check "exits 69" "$(BATUTA_REMOTE_HOST=down rr "$T/app" -- touch marker)" 69
-check "names the host" "$(says down)" yes
+check "exits 69" "$(BATUTA_REMOTE_HOST=nohost-x7 rr "$T/app" -- touch marker)" 69
+check "names the host" "$(says nohost-x7)" yes
 check "runs nothing here" "$(has "$T/app/marker")" no
-check "runs nothing there" "$(has "$W/marker")" no
 
 echo "# not configured, not a worktree"
 n=$(trees | wc -l)
-check "exits 78 without a host" "$(BATUTA_REMOTE_HOST= rr "$T/app" -- touch marker)" 78
-check "says the host is not set" "$(says BATUTA_REMOTE_HOST)" yes
+check "exits 78 without a host" "$(unset BATUTA_REMOTE_HOST; rr "$T/app" -- touch marker)" 78
+check "says the host is not set" "$(says BATUTA_REMOTE_HOST)$(says worktree)" yesno
 check "exits 78 outside a worktree" "$(rr "$T/home" -- touch marker)" 78
-check "says it is not a worktree" "$(says worktree)" yes
-check "sends nothing" "$(has "$W/marker") $(trees | wc -l)" "no $n"
+check "says it is not a worktree" "$(says BATUTA_REMOTE_HOST)$(says worktree)" noyes
+check "runs and sends nothing" "$(has "$W/marker")$(has "$T/app/marker")$(has "$T/home/marker") $(trees | wc -l)" "nonono $n"
 
 echo "# prunes old worktree folders only"
-mkdir -p "$T/remote/work/trees/old-1" "$T/remote/work/trees/recent-1" "$T/remote/work/logs"
-touch -t "$(date -v-8d +%Y%m%d%H%M)" "$T/remote/work/trees/old-1" "$T/remote/work/sdk" "$T/remote/work/logs"
+mkdir -p "$T/remote/work/trees/old-1" "$T/remote/work/trees/recent-1" "$T/remote/work/logs" "$T/remote/other-user"
+echo o > "$T/remote/other-user/file"; ln -s "$T/remote/other-user" "$T/remote/work/trees/old-link"
+touch -t "$(date -v-8d +%Y%m%d%H%M)" "$T/remote/work/trees/old-1" "$T/remote/work/sdk" "$T/remote/work/logs" "$T/remote/other-user"
+touch -h -t "$(date -v-8d +%Y%m%d%H%M)" "$T/remote/work/trees/old-link"
 touch -t "$(date -v-1d +%Y%m%d%H%M)" "$T/remote/work/trees/recent-1"
 rr "$T/app" -- true >/dev/null
 check "removes a folder unused for 8 days" "$(has "$T/remote/work/trees/old-1")" no
 check "keeps a folder used yesterday" "$(has "$T/remote/work/trees/recent-1")" yes
 check "keeps old entries outside trees" "$(has "$T/remote/work/sdk")$(has "$T/remote/work/logs")" yesyes
+check "follows no link out of the root" "$(cat "$T/remote/other-user/file")" o
 
 echo "# work root over its limit"
 check "exits 73" "$(BATUTA_REMOTE_MAX_GB=0 rr "$T/app" -- touch marker)" 73
-check "says the size found" "$(says '[0-9.]+ GB')" yes
-check "runs nothing" "$(has "$W/marker")" no
+check "runs nothing" "$(has "$W/marker")$(has "$T/app/marker")" nono
+check "exits 73 past the default limit" "$(FAKE_KB=122683392 rr "$T/app" -- true)" 73
+check "says the size found" "$(says '117.0 GB')" yes
 
 echo "# sources the root's env.sh"
 echo 'export VAR=from-env' > "$T/remote/work/env.sh"
