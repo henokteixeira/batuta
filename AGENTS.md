@@ -4,7 +4,7 @@ Batuta is Henok's project-agnostic workflow for agents on a Maestri canvas: the 
 
 No package manager: Markdown and bash.
 
-Tests: `bash test/setup-canvas-test.sh`.
+Tests: `bash test/setup-canvas-test.sh` and `bash test/remote-run-test.sh`.
 
 Roles in `roles/`, note and preset templates in `templates/`, the glossary in `CONTEXT.md`, the decisions in `docs/adr/`, the workflow in `docs/workflow.md`. Use the glossary's words in code, notes, tickets and commits.
 
