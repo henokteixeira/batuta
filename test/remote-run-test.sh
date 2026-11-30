@@ -35,7 +35,8 @@ snapshot() { (cd "$T/remote" && find . -path ./work -prune -o -print0 | xargs -0
 git init -q "$T/app"
 (cd "$T/app" && printf '.env\nbuild/\n' > .gitignore && echo t > tracked \
   && mkdir sub && echo local.txt > sub/.gitignore && echo k > sub/kept && git add . \
-  && git -c user.name=t -c user.email=t@t commit -qm init && echo u > untracked && echo s > .env && echo l > sub/local.txt)
+  && git -c user.name=t -c user.email=t@t commit -qm init && echo u > untracked && echo s > .env && echo l > sub/local.txt \
+  && git init -q vendor && echo .env > vendor/.gitignore && echo s > vendor/.env)
 git -C "$T/app" worktree add -q "$T/app-wt2" 2>/dev/null
 
 echo "# sends what git sees"
@@ -48,6 +49,7 @@ check "sends an untracked file that is not ignored" "$(has "$W/untracked")" yes
 check "sends no ignored .env" "$(has "$W/.env")" no
 check "sends no file a nested .gitignore ignores" "$(has "$W/sub/local.txt")$(has "$W/sub/kept")" noyes
 check "sends no .git" "$(has "$W/.git")" no
+check "sends nothing of a nested repository" "$(has "$W/vendor/.git")$(has "$W/vendor/.env")" nono
 
 echo "# passes output and exit code through"
 check "exits with the command's code" "$(rr "$T/app" -- sh -c 'echo out; echo err >&2; exit 7')" 7
@@ -61,6 +63,14 @@ rr "$T/app-wt2" -- true >/dev/null
 check "two worktrees land in two folders" "$(trees | wc -l | tr -d ' ')" 2
 snapshot "$T/after"
 check "the remote home is unchanged outside the root" "$(diff "$T/before" "$T/after" >/dev/null && echo same)" same
+
+echo "# runs of one worktree at once"
+for i in 1 2 3 4 5 6; do (cd "$T/app" && bash "$ROOT/bin/remote-run" -- true >/dev/null 2>&1; echo $? > "$T/rc$i") & done; wait
+check "all succeed" "$(cat "$T"/rc[1-6] | tr -d '\n')" 000000
+
+echo "# a repository whose name has a space"
+git init -q "$T/my app" && touch "$T/my app/f"
+check "exits 0" "$(rr "$T/my app" -- test -f f)" 0
 
 echo "# mirrors deletions, keeps what the remote built"
 mkdir -p "$W/build" "$W/sub/gen" && touch "$W/build/cache" "$W/sub/gen/out"

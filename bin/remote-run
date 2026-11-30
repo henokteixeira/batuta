@@ -16,27 +16,27 @@ SSH=(ssh -o BatchMode=yes -o ConnectTimeout=10)
 
 [ -n "$HOST" ] || { say "BATUTA_REMOTE_HOST is not set (in the environment or $CONF)"; exit 78; }
 for v in JOBS MAX_GB DAYS; do
-  case "${!v}" in ''|*[!0-9]*) say "BATUTA_REMOTE_$v must be a whole number, not '${!v}'"; exit 78 ;; esac
+  case "${!v}" in ''|*[!0-9]*|0?*) say "BATUTA_REMOTE_$v must be a whole number, not '${!v}'"; exit 78 ;; esac
 done
 [ "$JOBS" -gt 0 ] || { say "BATUTA_REMOTE_JOBS must be at least 1"; exit 78; }
 TOP=$(git rev-parse --show-toplevel 2>/dev/null) || { say "not inside a git worktree: $PWD"; exit 78; }
 [ $# -gt 0 ] || { say "no command given"; exit 78; }
-REPO=$(basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")")
+REPO=$(basename "$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")" | tr -c "A-Za-z0-9._\n-" _)
 DIR="$R/trees/$REPO-$(printf %s "$TOP" | shasum | cut -c1-10)"
 
 FILES=$(mktemp); trap 'rm -f "$FILES"' EXIT
 cd "$TOP" && git ls-files -z -c -o --exclude-standard --deduplicate | while IFS= read -r -d '' p; do
   case "$p" in *$'\n'*) continue ;; esac
-  if [ -e "$p" ] || [ -L "$p" ]; then printf '%s\0' "$p"; fi
+  if [ -L "$p" ] || { [ -e "$p" ] && [ ! -d "$p" ]; }; then printf '%s\0' "$p"; fi
 done > "$FILES"
 
 PREP='mkdir -p "$D" && touch "$D" || exit 1
 find "$R/trees" -mindepth 1 -maxdepth 1 -type d -mmin +$((DAYS * 1440)) -exec rm -rf {} + 2>/dev/null
 kb=$(du -sk "$R" | cut -f1)
 if [ "$kb" -gt $((MAX_GB * 1048576)) ]; then echo "$kb"; exit 73; fi
-(cd "$D" && LC_ALL=C sort > .remote-run-new && touch .remote-run-sent \
-  && LC_ALL=C comm -23 .remote-run-sent .remote-run-new | tr "\n" "\0" | xargs -0 rm -f -- \
-  && mv .remote-run-new .remote-run-sent) || exit 1
+(cd "$D" && LC_ALL=C sort > .remote-run-new.$$ && touch .remote-run-sent \
+  && LC_ALL=C comm -23 .remote-run-sent .remote-run-new.$$ | tr "\n" "\0" | xargs -0 rm -f -- \
+  && mv .remote-run-new.$$ .remote-run-sent) || exit 1
 n=$(getconf _NPROCESSORS_ONLN); [ "$JOBS" -gt "$n" ] && JOBS=$n
 s=$((n / JOBS)); c=$(cat "$R/slot" 2>/dev/null || echo 0); echo $(((c + 1) % s)) > "$R/slot"
 f=$((c % s * JOBS)); echo "$f-$((f + JOBS - 1))"'
@@ -48,7 +48,7 @@ case $? in
   *) say "cannot prepare $DIR on $HOST"; exit 69 ;;
 esac
 
-rsync -a -0 --files-from="$FILES" -e "${SSH[*]}" "$TOP/" "$HOST:$DIR/" \
+rsync -a -O -0 --files-from="$FILES" -e "${SSH[*]}" "$TOP/" "$HOST:$DIR/" \
   || { say "cannot send $TOP to $HOST (rsync exit $?)"; exit 69; }
 
 "${SSH[@]}" "$HOST" "[ -f $(quote "$R/env.sh")] && . $(quote "$R/env.sh"); cd $(quote "$DIR") && exec taskset -c $CPUS $(quote "$@")"
