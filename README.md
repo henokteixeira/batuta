@@ -12,12 +12,13 @@ The conductor's baton. This repository holds Henok's workflow for agents inside 
   - `reviewer.md` — reviews a full-track PR knowing only the ticket and the diff.
 - `bin/` — scripts:
   - `setup-canvas` — creates and wires the three standing notes and removes what older versions left.
+  - `remote-run` — runs a worktree's command on the remote machine and returns its output and exit code.
   - `notify-maestri.sh` — Claude Code Notification hook that opens Maestri on click instead of Terminal.
 - `templates/` — initial content of the canvas notes and the preset text.
 - `docs/workflow.md` — how a round runs, from the manifest to Henok's merge and the state note.
 - `docs/adr/` — the decisions that shaped the workflow. Read them before changing a role.
 - `CONTEXT.md` — the glossary of the workflow itself: round, manifest, track, slice, finding.
-- `test/` — `bash test/setup-canvas-test.sh`.
+- `test/` — `bash test/setup-canvas-test.sh` and `bash test/remote-run-test.sh`.
 - `archive/notes/` — the notes from the old workspaces, exported on 2026-09-08, to be mined for ADRs and glossary entries.
 
 ## How the work splits
