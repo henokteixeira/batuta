@@ -8,7 +8,7 @@ Add the following steps to your task list:
 
 1. Write failing tests (RED phase). If you have more than one test to write, write all of them before moving to the GREEN phase.
 
-2. Check each test against testing-anti-patterns yourself, and rewrite or remove the ones that fail it.
+2. Check each test against the `testing-anti-patterns` skill yourself, and rewrite or remove the ones that fail it.
 
 3. Verify the test fails due to the behavior of the application, and not due to the test.
 4. Write the minimal amount of code necessary to make the test pass (GREEN phase)

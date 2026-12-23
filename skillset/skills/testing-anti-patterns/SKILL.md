@@ -11,7 +11,7 @@ Add the following steps to your task tracking tool.
 3. For each mock, name the real method's side effects and identify which ones the test depends on; mock the slow or external operation at the lowest level, never the high-level method the test needs. When unsure, run the test against the real implementation first and observe what it needs.
 4. Confirm each mock response mirrors the complete real structure, including fields this test does not read — a partial mock passes here and fails silently in integration.
 5. Check every assertion that a file or string contains specific prose: if the expected value was copied out of the file under test, replace it with a structural, schema, or invariant check, or delete it — there is no independent oracle.
-6. Check that each test treats the interior of its boundary as a black box: no assertions on internal variables, function calls or control flow, on data structure format or types, or confirming that removed behavior no longer works. Rewrite it against boundary behavior, or delete it.
+6. Check that each test treats the interior of its boundary as a black box: no assertions on internal variables, function calls or control flow, or on a type or shape the code under test does not promise. Rewrite it against boundary behavior, or delete it.
 7. Write the test first and confirm it fails against real code before adding any mock.
 </required>
 

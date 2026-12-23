@@ -17,7 +17,7 @@ Add the following steps to your task list:
 git check-ignore -q .worktrees/
 ```
 
-- If `.worktrees/` is not ignored, add it to `.git/info/exclude`.
+- If `.worktrees/` is not ignored, add it to `$(git rev-parse --git-common-dir)/info/exclude`.
 
 3. Create the worktree
 
@@ -88,10 +88,10 @@ session.
 
 Rules:
 
-1. Never use cd .. from within a worktree - It will eventually take
-   you outside the worktree boundary
-2. Always use absolute paths for commands - Use npm run lint from
-   within the worktree, not cd .. && npm run lint
+1. Do not cd .. out of the worktree root - it takes you outside the
+   worktree boundary
+2. Run commands from the worktree root or with its absolute path -
+   npm run lint from within the worktree, not cd .. && npm run lint
 3. If you need to run root-level commands, use the full worktree path:
    <bad-example>
    cd .. && npm run lint

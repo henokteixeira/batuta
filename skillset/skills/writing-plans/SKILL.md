@@ -9,7 +9,7 @@ Add the following steps to your task list:
 - Read the 'Guidelines'.
 - Create a comprehensive plan that a senior engineer can follow.
 - Write absolute paths against the worktree you are in, if one was created.
-- Think about backwards compability. Add any notes to the plan.
+- Think about backwards compatibility. Add any notes to the plan.
 - Think about edge cases. Add them to the plan.
 - Think about questions or areas that require clarity. Add them to the plan.
 - Emphasize how you will test your plan.
@@ -20,7 +20,7 @@ Add the following steps to your task list:
 
 ## Overview
 
-Create a comprehensive implementation plan for an engineer new to this codebase. Document everything they need to know: which files to touch for each task, code, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD.
+Create a comprehensive implementation plan for an engineer new to this codebase. Document everything they need to know: which files to touch for each task, testing, docs they might need to check, how to test it. Give them the whole plan as bite-sized tasks. DRY. YAGNI. TDD.
 
 Assume they are a talented developer who does not know our toolset or problem domain.
 
@@ -59,7 +59,7 @@ integration test will mock A/B/C. The test will then call function/cli/etc.
 I will add a unit test that ensures baz behaves like qux...
 ```
 
-Check each planned test against testing-anti-patterns, and rewrite or drop the ones that fail it.
+Check each planned test against the `testing-anti-patterns` skill, and rewrite or drop the ones that fail it.
 
 ## Plan Document Footer
 

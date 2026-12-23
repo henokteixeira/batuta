@@ -8,7 +8,7 @@ Add the following steps to your task list:
 
 1. Review git changes to find test scenarios added this session
 2. Categorize each test as keep or discard yourself
-3. Delete the discards, or ask when one pins a domain rule
+3. Delete every discard, or ask when one covers critical code
 4. Run formatters/linters
 5. Report every kept and deleted test, with its reason
 </required>
@@ -69,7 +69,7 @@ For each test, decide yourself: is it durable and likely useful over time (tests
 
 ### Step 3: Delete
 
-Delete the tests you mark discard for being mock-only, duplicate, or testing a library. Ask only when a test pins a domain rule.
+Delete every test you mark discard. Ask only when the test covers critical code as the global CLAUDE.md defines it: a domain rule, money, data, auth, state and lifecycle.
 
 When removing tests, edit the test files to delete the specific test functions/methods. Do not delete entire files unless all tests in the file are being removed.
 
