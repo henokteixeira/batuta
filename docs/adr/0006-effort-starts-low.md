@@ -7,3 +7,5 @@ The Definer and the Orchestrator ran on Fable with effort `max`, and executors g
 This reverses commit 62bb412, which put the Definer and the Orchestrator always on Fable with effort `max`.
 
 Considered options: keeping `max` on top, rejected because it spends tokens on overthinking that no round showed was needed.
+
+Amended by ADR 0012 and 0016: the Orchestrator runs at medium.

@@ -9,7 +9,7 @@ You and the Definer define tickets and write the manifest; the Orchestrator disp
 One workspace per project (Shema: `~/Documents/programming/obt`). In it:
 
 - **Definidor**: the terminal you talk to. Grills, defines tickets, writes the manifest with you. `claude --model fable --effort high`.
-- **Orquestrador**: dispatches the manifest. Hears `go`, `close the round`, `emergency`, and your answers in `for you`. `claude --model sonnet --effort medium`, Maestro Mode on.
+- **Orquestrador**: dispatches the manifest. Hears `go`, `close the round`, `emergency`, and your answers in `for you`. `claude --model opus --effort medium`, Maestro Mode on.
 - **Executors** and **Revisores**: recruited per ticket by the Orquestrador, restarted after each PR.
 - Three notes: **round** (the manifest), **for you** (only what waits on you), **findings** (pre-existing defects). The **logs** stack holds `log ·`, `state ·` and `definition ·` notes. `bin/setup-canvas`, run in the Orquestrador, creates and wires the notes and removes what older versions left (board, how it works, routines).
 

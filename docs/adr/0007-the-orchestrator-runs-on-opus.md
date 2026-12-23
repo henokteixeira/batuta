@@ -1,4 +1,4 @@
-# The Orchestrator runs on Opus
+# The Orchestrator ran on Opus (superseded by ADR 0012)
 
 2026-09-23
 
