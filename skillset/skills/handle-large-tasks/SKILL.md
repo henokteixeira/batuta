@@ -3,8 +3,10 @@ name: handle-large-tasks
 description: Use this skill to split large plans into smaller chunks. This skill manages your context window for large tasks. Use it when a task will take a long time and cause context issues.
 ---
 
+Only outside a Batuta workspace, when one ticket cannot fit one session. In Batuta the Definer splits tickets.
+
 <required>
-*CRITICAL* Add the following steps to your task list:
+Add the following steps to your task list:
 
 - Announce that you are creating subagents.
 - Construct a plan for each subagent.
@@ -22,4 +24,4 @@ Use subagents to manage your context.
 Each subagent has its own limited context window.
 Subagents perform best when they have clear implementation guidelines. Each subagent should be given a small and precise task.
 Create tests for each subagent and explicitly tell the subagent that it is responsible for making sure that test passes. The tests should test behavior.
-You are responsible for the final output. That means you MUST ensure that everything runs as expected. You should create high level tests that validate overall behavior.
+You are responsible for the final output. Make sure everything runs as expected. You should create high level tests that validate overall behavior.
