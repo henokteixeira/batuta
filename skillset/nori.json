@@ -6,10 +6,8 @@
   "dependencies": {
     "skills": {
       "code-review": "*",
-      "creating-skills": "*",
       "domain-modeling": "*",
       "finishing-a-development-branch": "*",
-      "grill-me": "*",
       "grill-with-docs": "*",
       "grilling": "*",
       "handle-large-tasks": "*",
@@ -28,10 +26,8 @@
       "test-scenario-hygiene": "*",
       "testing-anti-patterns": "*",
       "to-questionnaire": "*",
-      "to-spec": "*",
       "to-tickets": "*",
       "using-git-worktrees": "*",
-      "using-screenshots": "*",
       "using-skills": "*",
       "wayfinder": "*",
       "wizard": "*",
@@ -46,7 +42,6 @@
     },
     "subagents": {
       "nori-code-researcher": "*",
-      "nori-code-reviewer": "*",
       "nori-task-runner": "*",
       "nori-web-researcher": "*"
     }

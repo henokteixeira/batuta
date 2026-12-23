@@ -20,3 +20,7 @@ The invocation cut of splitting (the sequence cut lives in `SKILL.md`): split of
 ## Router skills
 
 When user-invoked skills multiply past what you can remember, that piled-up cognitive load is cured by a **router skill**: one user-invoked skill that names the others and when to reach for each, so the human has one skill to remember instead of many. It can only hint, never fire them: user-invoked skills have no description, so nothing but the human can reach them.
+
+## Bundled scripts and paths
+
+A script a skill calls lives in the skill's own directory, beside `SKILL.md`, and the step that needs it names the command to run. Write paths to other skills and to bundled scripts as `{{skills_dir}}/<skill>/...`: the installer replaces `{{skills_dir}}` with the real skills directory, so the path resolves on any machine.
