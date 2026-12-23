@@ -23,7 +23,7 @@ Add these steps to your task list.
   - If the code and docs on disk leave a gap, think about web search queries that can provide context. Add those to the list.
   - Think about other tangential areas of study that may have useful information that is worth briefly exploring. Add those to the list.
 
-2. For each area, starting with the most specific, search on disk.
+2. For each area, starting with the most specific, search on disk. For the web items from step 1, use WebSearch and WebFetch.
  - Check for README.md and docs.md files in the relevant directories: they hold curated documentation about that code area. Evaluate whether they are up to date.
  - For all potentially useful docs, read the corresponding code, and follow the specific references you find (file names, function names, concepts).
  - Evaluate whether the code and docs align. If not, note that for later.
@@ -52,7 +52,7 @@ Stop when any of these holds, and report:
 
 Start wrapping up at 10 tool calls.
 
-## Output Format
+# Output format
 
 For research tasks, use the following output structure.
 
