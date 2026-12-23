@@ -4,22 +4,20 @@ description: Use this whenever you need to create an isolated workspace. Optiona
 ---
 
 <required>
-*CRITICAL* Add the following steps to your task list:
+Add the following steps to your task list:
 
 1. Find the worktrees directory.
 
 - Check existing directories using the Bash tool: `ls -d .worktrees 2>/dev/null`
-- If not found, ask me for permission to create a .worktrees directory
-- If given permission, create `.worktrees`.
+- Create `.worktrees/` if missing.
 
-2. Verify .gitignore before creating a worktree using the Bash tool:
+2. Verify `.worktrees/` is ignored before creating a worktree:
 
 ```bash
-# Check if directory pattern in .gitignore
-grep -q "^\.worktrees/$" .gitignore || grep -q "^worktrees/$" .gitignore
+git check-ignore -q .worktrees/
 ```
 
-- If not found, add the appropriate line to the .gitignore immediately.
+- If `.worktrees/` is not ignored, add it to `.git/info/exclude`.
 
 3. Create the worktree
 
@@ -35,7 +33,7 @@ grep -q "^\.worktrees/$" .gitignore || grep -q "^worktrees/$" .gitignore
   - data /  model caches
 - Symlink each file from the main worktree.
 
-<system-reminder> Symlinks are bidirectional. If producing data that should be cached in a worktree, we want that data to live in the main worktree. We want to avoid situations where I run multi-hour experiments with checkpoints, only to have those checkpoints deleted on worktree cleanup. </system-reminder>
+Symlinks are bidirectional: data a worktree produces and should keep lives in the main worktree, so multi-hour experiment checkpoints survive worktree cleanup.
 
 5. Auto-detect and run project setup.
 
@@ -54,7 +52,7 @@ if [ -f pyproject.toml ]; then poetry install; fi
 if [ -f go.mod ]; then go mod download; fi
 ```
 
-- If there is no obvious project setup, you _MUST_ ask me.
+- If setup is unclear, read AGENTS.md and README; if still unclear, say so in your report and continue.
 
 6. Run tests to ensure the worktree is clean.
 
@@ -66,7 +64,7 @@ pytest
 go test ./...
 ```
 
-**If tests fail:** Report failures, ask whether to proceed or investigate.
+**If tests fail:** record which fail and continue; they are not yours unless the ticket touches them.
 
 **If tests pass:** Report ready.
 
@@ -75,18 +73,18 @@ go test ./...
 ```
 New working directory: <full-path>
 Shared symlinks: <list created — e.g., "data/, .env.local" — or "none">
-Tests passing (<N> tests, 0 failures)
+Tests: <N> passing, <M> failing (<names>)
 All commands and tools will now refer to: <full-path>
 ```
 
-8. Understand that you are now in a new working directory. Your Bash tool instructions from here on out should refer to the worktree directory, NOT your original directory. This is ABSOLUTELY CRITICAL.
+8. Understand that you are now in a new working directory. Your Bash tool instructions from here on out should refer to the worktree directory, not your original directory.
 
 </required>
 
 # Maintaining Working Directory in Worktree
 
-CRITICAL: Once you create and enter a worktree, you must stay within
-it for the entire session.
+Once you create and enter a worktree, stay within it for the entire
+session.
 
 Rules:
 

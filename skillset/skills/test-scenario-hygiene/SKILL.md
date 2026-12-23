@@ -4,14 +4,13 @@ description: Use after TDD is finished, to review and clean the testing addition
 ---
 
 <required>
-*CRITICAL* Add the following steps to your task list:
+Add the following steps to your task list:
 
 1. Review git changes to find test scenarios added this session
-2. Use Task tool with general-purpose subagent to categorize tests
-3. Present categorization to user via AskUserQuestion
-4. Execute user's choice (remove selected tests)
-5. Run formatters/linters
-6. Present cleanup summary
+2. Categorize each test as keep or discard yourself
+3. Delete the discards, or ask when one pins a domain rule
+4. Run formatters/linters
+5. Report every kept and deleted test, with its reason
 </required>
 
 # Overview
@@ -19,8 +18,6 @@ description: Use after TDD is finished, to review and clean the testing addition
 After TDD completes, many test scenarios may be temporary scaffolding,
 useful during development but adding little long-term value.
 You must review and clean up these tests.
-
-**Announce at start:** "I'm using the Test Scenario Hygiene skill to review and clean up test scenarios from this session."
 
 ### Core Principles
 
@@ -64,103 +61,33 @@ git diff HEAD~N..HEAD --name-only  # where N = commits from this session
 Create a list of all test files that were modified or created.
 For each test file, identify the specific test scenarios (functions/methods) that were added.
 
-**If no test changes are found:** Report this to the user and skip to Step 5 (formatters/linters).
+**If no test changes are found:** Say so in your report and skip to Step 4 (formatters/linters).
 
-### Step 2: Delegate Review to Subagent
+### Step 2: Categorize
 
-Use the Task tool with `subagent_type=general-purpose` to review test quality.
+For each test, decide yourself: is it durable and likely useful over time (tests real behavior, not overly specific to implementation details), or temporary scaffolding (useful during TDD, but brittle, testing a builtin or library, adding little long-term value)? Mark it keep or discard, with a one-line reason, using the principles and red flags above.
 
-Pass the list of tests with this prompt:
+### Step 3: Delete
 
-```
-Review each of these test cases. For each test, determine:
-
-- Is this test durable and likely useful over time? (Tests real behavior, good coverage, not overly specific to implementation details)
-- OR is this test temporary/scaffolding? (Maybe useful during TDD, but brittle, testing a builtin or library, adds little long-term value)
-
-Return a structured list categorizing each test as 'keep' or 'discard' with a brief reason.
-
-Tests to review:
-<list of test file paths and test function names>
-```
-
-### Step 3: Present Results to User
-
-Summarize the results to the user:
-
-<example>
-The following test scenarios have been reviewed:
-
-**Recommended to KEEP:**
-- `path/to/test.ts:42` - test_name: [reason]
-- `path/to/test.ts:58` - other_test: [reason]
-
-**Recommended to DISCARD:**
-- `path/to/test.ts:87` - scaffolding_test: [reason]
-- `path/to/test.ts:102` - mock_only_test: [reason]
-
-Would you like to:
-1. Accept all recommendations
-2. Review each test individually
-3. Keep all tests
-4. Discard all recommended tests
-</example>
-
-Use AskUserQuestion to determine the choice from the four options.
-
-### Step 4: Execute User's Choice
-
-Based on user selection:
-
-- Accept all: Remove tests marked for discard
-- Review each: Present each discard candidate one at a time, ask keep/discard
-- Keep all: Skip removal, proceed to Step 5
-- Discard all: Remove all tests marked for discard
+Delete the tests you mark discard for being mock-only, duplicate, or testing a library. Ask only when a test pins a domain rule.
 
 When removing tests, edit the test files to delete the specific test functions/methods. Do not delete entire files unless all tests in the file are being removed.
 
-### Step 5: Run Formatters and Linters
+### Step 4: Run Formatters and Linters
 
-Check if the project has formatting/linting configured:
+Run the project's formatters and linters yourself and fix what they report. Find them in `AGENTS.md`, `package.json` scripts, `Makefile`, `justfile` or the toolchain's config. If none is configured, note it in your report and proceed.
 
-```bash
-# Look for common config files
-ls package.json pyproject.toml Cargo.toml setup.cfg .eslintrc* .prettierrc* Makefile justfile 2>/dev/null
-```
+### Step 5: Report
 
-**If NO formatters/linters are configured:** Ask the user if something was missed. Do not fail - just note it and proceed.
-
-Use the Task tool to run any formatters and fix issues in a subagent.
-Provide this prompt the subagent:
-
-```
-Run the project's formatters and linters. Fix any issues that arise.
-
-Look for:
-- npm run lint / npm run format
-- yarn lint / yarn format  
-- just fmt / just fix
-- make lint / make format
-- ruff / black / isort (Python)
-- eslint --fix / prettier --write (JavaScript/TypeScript)
-- cargo fmt / cargo clippy
-```
-
-### Step 6: Present Cleanup Summary
-
-Present the final summary to the user:
+List every kept and deleted test, with its reason, in your report:
 
 <example>
-**Test Scenario Hygiene Complete**
+**Deleted:**
+- `path/to/test.ts:87` - scaffolding_test: [reason]
+- `path/to/test.ts:102` - mock_only_test: [reason]
 
-**Temporary tests removed:**
-- `path/to/test.ts:87` - scaffolding_test
-- `path/to/test.ts:102` - mock_only_test
-
-These tests were used to keep development on track with requirements and have now been cleaned up.
-
-**Tests retained:** N tests across M files
+**Kept:**
+- `path/to/test.ts:42` - test_name: [reason]
 
 **Formatters/linters:** [Ran successfully / No issues / Fixed N issues / Not configured]
 </example>
-
