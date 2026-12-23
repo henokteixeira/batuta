@@ -2,6 +2,6 @@
   "name": "nori-web-researcher",
   "version": "1.0.0",
   "type": "subagent",
-  "description": "Use this subagent to do external research. It is useful to use this skill, so use this skill often for most tasks.",
+  "description": "Use this subagent to do external research. Use for facts that only external docs or the web hold.",
   "registryURL": "http://noriskillsets.dev"
 }
