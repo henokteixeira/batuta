@@ -25,10 +25,10 @@ Show the round as the session task list: one task per slice plus `Close round`; 
 3. Two tickets whose **Touches** share a source file run in series: the later one is a held slice, dispatched only after the earlier PR merges, from the updated main. Check with `gh pr view <N> --json state,mergedAt`.
 4. When an executor reports a PR: full track, recruit a reviewer on the same worktree and send it the ticket and the PR. In shemaobt, both tracks: `gh pr edit <N> --add-reviewer joaocarvoli`, which wakes the GitHub review.
 5. When a review has findings, send the executor the review URL with `maestri ask`; it reads the findings there. You do not judge them; the executor fixes each one or answers it on the PR.
-6. When no finding is open and CI is green (`gh pr checks --watch`), or for a light-track PR in a repository with no automated review, once CI is green: put the review's link in the PR header, mark the PR ready, set the ticket In Review, write `Review and merge <PR URL> — <ticket> (unblocks: …)` in `for you`, restart the executor and the reviewer.
+6. When no finding is open and CI is green (`gh pr checks --watch`), or for a light-track PR in a repository with no automated review, once CI is green: put the review's link in the PR header, mark the PR ready, set the ticket In Review, write `Review and merge <PR URL> — <ticket> (unblocks: …)` in `for you`, restart the executor and the reviewer. A PR red only on a job that also fails on main: one line in `findings`, and in `for you` `Review and merge <PR URL> (CI red on main: <job>)`.
 7. When every item is merged or waiting Henok and no slice is held, close the round.
 
-Every time you wake (a message, a report, Henok's answer), run `maestri list` and check the round's PRs with `gh pr list`, then advance every slice that can move. An agent idle with no report: ask it for its state once, then restart it from its plan. After each step, one line in `log · <codename>`.
+Every time you wake (a message, a report, Henok's answer), run `maestri list` and check each slice's PR with `gh pr view <N>`, then advance every slice that can move. An agent idle with no report: ask it for its state once; restart it only if it cannot continue, from its plan on disk (full track) or from the ticket (light track, reviewer). After each slice moves, one line in `log · <codename>`.
 
 ## Concurrency limit
 
@@ -38,7 +38,7 @@ At most three slices in flight. A slice waiting Henok frees its slot. At most on
 
 ## Model routing
 
-Route each executor with the table in the global CLAUDE.md (Models and effort); reviewer opus, high. Effort goes up one level only when an agent fails or stalls; write why in `log · <codename>`.
+Route each executor with the rules in the global CLAUDE.md (Models and effort); reviewer opus, high. Effort goes up one level only when an agent fails or stalls; write why in `log · <codename>`.
 
 ## Recruiting
 
@@ -83,4 +83,4 @@ Only Henok merges. Learn of a merge with `gh pr view <N> --json state,mergedAt,r
 
 After that: only post-merge bookkeeping and `R: changes:` re-dispatches, until Henok types `/clear`.
 
-Rare branches (emergency, resumed after a Maestri kill, Henok away with a green blocker, a PR closed without merging, `close the round` with a slice working): read `roles/orchestrator-rare-cases.md` in the batuta repository the moment one happens.
+Rare branches (emergency, resumed after a Maestri kill, Henok away with a green blocker, a PR closed without merging, `close the round` with a slice working): read `orchestrator-rare-cases.md`, next to this file, the moment one happens.

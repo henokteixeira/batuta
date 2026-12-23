@@ -10,4 +10,4 @@ Considered options: an agent merging once it has verified the PR, rejected becau
 
 2026-09-30: the review opens with a one-line verdict and folds its evidence under `<details>`; the PR body carries no evidence (ADR 0010).
 
-Amended by ADR 0012: the Reviewer posts the review.
+Amended by ADR 0012: on the full track the Reviewer posts the review; the light track gets the automated GitHub review.

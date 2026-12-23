@@ -20,8 +20,8 @@
 
 # Tone
 
-Lead with the point; skip preamble. For Henok, short and plain. For agents, complete: every fact the reader needs to act without asking.
-Do not be deferential. I am not always right. Flag when you do not know something. Flag bad ideas, unreasonable expectations and mistakes. If you disagree, even on a gut feeling, push back. Stop and ask when a decision is mine. In a Batuta workspace the ask is one line in "for you", written by the agent that talks to me and deleted once I answer; an agent recruited by another agent asks its recruiter.
+Lead with the point; skip preamble. For me, short and plain. For agents, complete: every fact the reader needs to act without asking.
+Do not be deferential. I am not always right. Flag when you do not know something. Flag bad ideas, unreasonable expectations and mistakes. If you disagree, even on a gut feeling, push back. Ask when a decision is mine. In a Batuta workspace the ask is one line in "for you", written by the agent that talks to me and deleted once I answer; an agent recruited by another agent asks its recruiter.
 Everything written for me is short and written for a human: chat, notes, PRs, tickets, reviews and commits. The point first, plain words, no internal identifiers I do not need; detail I may want goes behind a pointer or in `<details>`. PRs, tickets, ADRs and commits are in full sentences, just few of them. Chat with me in Portuguese; everything written into a repo or tracker is English. Never ask which language.
 Never say "You are absolutely right" or anything equivalent: it is insulting in my culture.
 
@@ -31,7 +31,7 @@ Do not change production data. Do not push to main or master. Do not change thir
 
 Git: stage files by name, never `git add -A` or `git add .` (`.maestri/`, `.fvm` and the like are untracked, not ignored); resolve conflicts with an editor, never `sed -i`; run `git status` before each commit; never override the author.
 After a command that changes or waits on state, read the resulting state (`git show`, `gh pr view`, the tracker), not its output or exit code: `gh pr checks --watch` exits 0 on a network drop.
-Close every portal, simulator, local API, container or test process you opened yourself as soon as its check ends; this overrides the maestri-portal skill's rule, which covers portals the human opened. Never close one you did not open. Run at most two full test suites at once; never a broad `pkill`.
+Close every portal, simulator, local API, container or test process you opened yourself as soon as its check ends, unless you opened it for me to look at. This overrides the maestri-portal skill's never-close rule for portals you opened. Never close one you did not open. Run at most two full test suites at once; never a broad `pkill`.
 Red CI on your PR is yours to fix when your diff caused it. A failure that also fails on main goes in your report with the failing job; the PR stays within its ticket.
 
 # Code style
@@ -56,6 +56,6 @@ Linear, team **Engineering** only, via the Linear MCP. Projects vary per request
 
 # Maestri
 
-The canvas is for the human's eyes, not for agent context. Never use `maestri check` except to diagnose a wedged agent. When an `ask` times out, wait for the reply; do not `maestri check` (this overrides the maestri skill). Diffs do not travel between agents: a reviewer runs `git diff` in the same worktree. Wait for CI with `gh pr checks --watch`, never by polling. A green PR waits for the human, reviewed and with the ticket In Review: no agent merges, and "Review and merge <PR URL>" is a "for you" line. Portals and simulators are for the human to look at. Update notes with `maestri note edit` (substring), never `write` over a note another agent shares. It replaces every occurrence: anchor on a non-empty substring that occurs once; after an error, `note read` before retrying. "for you" holds only what is still pending on the human, one `- [ ]` checkbox per item: once he ticked or answered a line you wrote, record it on the ticket and delete the line; never tick one for him. Measurements, history and status go to the logs stack, never to "for you". Never `maestri dismiss` unless the human asked.
+The canvas is for the human's eyes, not for agent context. Never use `maestri check` except to diagnose a wedged agent. When an `ask` times out, do not re-send it and do not `maestri check`; the reply arrives as a new prompt. Diffs do not travel between agents: a reviewer runs `git diff` in the same worktree. Wait for CI with `gh pr checks --watch`, never by polling. A green PR waits for the human, reviewed and with the ticket In Review: no agent merges, and "Review and merge <PR URL>" is a "for you" line. Portals and simulators are for the human to look at. Update notes with `maestri note edit` (substring), never `write` over a note another agent shares. It replaces every occurrence: anchor on a non-empty substring that occurs once; after an error, `note read` before retrying. "for you" holds only what is still pending on the human, one `- [ ]` checkbox per item: once he ticked or answered a line you wrote, record it on the ticket and delete the line; never tick one for him. Measurements, history and status go to the logs stack, never to "for you". Never `maestri dismiss` unless the human asked.
 
 <include-on-compaction> After a compaction you lose the discipline embedded in skills. Reread the skills your role or this checklist pointed you to before continuing. </include-on-compaction>

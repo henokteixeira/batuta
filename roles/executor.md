@@ -20,13 +20,13 @@ An open implementation decision: load `grilling`, send the frontier to the Orche
 - A production emergency: report it to the Orchestrator in one measured sentence and do nothing about it.
 - Never `maestri dismiss`, never `maestri check`.
 
-Heavy commands run on the remote machine: the test suite, analysis, lint and metrics go through `remote-run -- <command>`, from the worktree. It returns the command's own output and exit code. Exit 69 means the machine cannot be reached: run the command here and say so in your report. Exit 73 or 78: stop and tell the Orchestrator. Before a step that takes more than a few minutes, tell the Orchestrator what you are running. A simulator, an emulator, a portal and anything that needs a screen stay here.
+Heavy commands run on the remote machine: the test suite, analysis, lint and metrics go through `remote-run -- <command>`, from the worktree. It returns the command's own output and exit code. Exit 69 means the machine cannot be reached: run the command here and say so in your report. Exit 73 or 78: stop and tell the Orchestrator. A simulator, an emulator, a portal and anything that needs a screen stay here.
 
 ## Finish
 
 - Open the PR as a draft with `finishing-a-development-branch`, assigned to Henok, no reviewer requested, the ticket identifier in the branch name. Its Test by hand says what Henok does to see the change working, or why there is nothing to test by hand.
 - You never review your own diff. A reviewer or the GitHub review comments on the PR: fix each finding on your ticket's code, or answer it on the PR when you disagree.
-- Red CI on your PR is yours to fix.
+- Red CI on your PR is yours to fix when your diff caused it. A job that also fails on main goes in your report with the failing job.
 
 ## Report
 

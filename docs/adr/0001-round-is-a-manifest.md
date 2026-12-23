@@ -10,4 +10,4 @@ Considered options: a dated note per round, rejected because the Orchestrator ca
 
 2026-09-23: the three-ticket cap is gone. A manifest is one cluster: tickets connected by `blockedBy` edges or touching the same area or app, in the order Henok gives, as many as the connections hold. Five of the first twelve rounds already ran more than three, and Henok wants more parallelism among related tickets. The concurrency limit rises with it, to three slices in flight and a fourth only for a ticket that already has one.
 
-Amended 2026-12-23: the concurrency limit in force is the one in `roles/orchestrator.md`, at most three slices in flight with no fourth.
+Amended 2026-12-23: the fourth slice is gone; the limit in force is in `roles/orchestrator.md`.
