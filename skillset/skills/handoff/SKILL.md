@@ -5,7 +5,7 @@ argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save where your role says (a logs-stack note, `~/.maestri/handoff/`); with no role instruction, `$TMPDIR`.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save where your role says (a logs-stack note, `~/.maestri/handoff/`); with no role instruction, `$TMPDIR`, else `/tmp`.
 
 Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
