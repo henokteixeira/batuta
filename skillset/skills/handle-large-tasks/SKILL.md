@@ -3,7 +3,7 @@ name: handle-large-tasks
 description: Use this skill to split large plans into smaller chunks. This skill manages your context window for large tasks. Use it when a task will take a long time and cause context issues.
 ---
 
-Only outside a Batuta workspace, when one ticket cannot fit one session. In Batuta the Definer splits tickets.
+Use this skill only outside a Batuta workspace, when one ticket cannot fit one session. In a Batuta workspace, report to your recruiter that the ticket does not fit; the Definer splits it.
 
 <required>
 Add the following steps to your task list:

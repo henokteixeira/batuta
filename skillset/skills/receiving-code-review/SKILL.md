@@ -19,7 +19,7 @@ Code review requires technical evaluation, not emotional performance.
 
 ```
 - [ ] Fetch and read all PR comments
-- [ ] Put unclear items to the reviewer (if any)
+- [ ] Put unclear items to whoever gave you this feedback to address (in a Batuta workspace, your recruiter) (if any)
 - [ ] Fix item 1: [description]
 - [ ] Fix item 2: [description]
 ...
@@ -40,10 +40,10 @@ Code review requires technical evaluation, not emotional performance.
 
 ```bash
 # View all comments (review + general)
-gh pr view [PR-NUMBER] --comments
+gh pr view <N> --comments
 
 # Inline review comments
-gh api repos/<owner>/<repo>/pulls/<N>/comments
+gh api --paginate repos/<owner>/<repo>/pulls/<N>/comments
 ```
 
 **Read completely before reacting.**
@@ -57,7 +57,7 @@ gh api repos/<owner>/<repo>/pulls/<N>/comments
 - [ ] Does this break existing functionality?
 - [ ] Is there a reason for the current implementation?
 
-Implement the items you understand. Put each unclear item to whoever requested the review, quoting it, and leave it until answered.
+Implement the items you understand. Put each unclear item to whoever gave you this feedback to address (in a Batuta workspace, your recruiter), quoting it, and leave it until answered.
 
 ### Step 3: Implement Changes
 
@@ -110,8 +110,8 @@ Report every item: fixed (what changed), pushed back (why), not addressed (why),
 ## Quick Reference Checklist
 
 - [ ] Create task list items for all feedback items
-- [ ] Fetch PR comments (`gh pr view --comments`)
-- [ ] Implement what you understand; put unclear items to the reviewer
+- [ ] Fetch PR comments (`gh pr view <N> --comments`) and inline comments (`gh api --paginate repos/<owner>/<repo>/pulls/<N>/comments`)
+- [ ] Implement what you understand; put unclear items to whoever gave you this feedback to address (in a Batuta workspace, your recruiter)
 - [ ] Implement in order: blocking → simple → complex
 - [ ] Test each fix individually
 - [ ] Run tests, type checks, formatting, linting (finishing-a-development-branch)
@@ -122,6 +122,7 @@ Report every item: fixed (what changed), pushed back (why), not addressed (why),
 
 **Forbidden:**
 
+- "Great point!" / "Thanks for..." (performative agreement)
 - Implementing before verifying against codebase
 - Implementing an item you do not understand
 
@@ -129,12 +130,12 @@ Report every item: fixed (what changed), pushed back (why), not addressed (why),
 
 - Verify suggestions against codebase reality before implementing
 - Push back with technical reasoning if suggestion breaks things or violates YAGNI
-- Quote each unclear item back to the reviewer and leave it until answered
+- Quote each unclear item back to whoever gave you this feedback to address (in a Batuta workspace, your recruiter) and leave it until answered
 - State fixes factually: "Fixed. [what changed]" or just show the code
 
 **YAGNI check:** If reviewer suggests "implementing properly", grep for actual usage. If unused, ask: "This endpoint isn't called. Remove it (YAGNI)?"
 
-**When wrong after pushing back:** "You were right - checked [X] and it does [Y]. Implementing now." No apology needed.
+**When wrong after pushing back:** "Checked [X]: it does [Y]. Implementing now." No apology needed.
 
 **External reviewers:** Check if technically correct for THIS codebase, works on all platforms, doesn't conflict with partner's prior decisions. If conflicts, discuss with partner first.
 
@@ -147,7 +148,7 @@ Report every item: fixed (what changed), pushed back (why), not addressed (why),
 | Batch without testing        | One at a time, test each            |
 | Assuming reviewer is right   | Check if breaks things              |
 | Avoiding pushback            | Technical correctness > comfort     |
-| Guessing at an unclear item  | Quote it back to the reviewer       |
+| Guessing at an unclear item  | Quote it back to whoever gave you this feedback to address (in a Batuta workspace, your recruiter) |
 | Can't verify, proceed anyway | State limitation, ask for direction |
 
 ## Red Flags
@@ -162,7 +163,7 @@ Report every item: fixed (what changed), pushed back (why), not addressed (why),
 **Always:**
 
 - Read all feedback completely first
-- Put unclear items to the reviewer
+- Put unclear items to whoever gave you this feedback to address (in a Batuta workspace, your recruiter)
 - Test each fix individually
 - Run full verification before pushing
 - Report every item and its outcome
