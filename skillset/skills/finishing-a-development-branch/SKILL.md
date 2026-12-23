@@ -6,7 +6,7 @@ description: Use this when you have completed some feature implementation and ha
 <required>
 Add the following steps to your task list:
 
-1. If on main, master, dev or a protected branch, stop and create a branch with the `using-git-worktrees` skill first. Then run the project's test, format, lint and typecheck commands yourself, in the worktree (heavy commands through `remote-run` where your role says so), and fix what fails. Find them in `AGENTS.md`, `package.json` scripts or the toolchain's config (`rustfmt.toml`, `pyproject.toml`, `.golangci.yml`). If the project has none of format, lint or typecheck, say so in your report. Open the PR once the tests you touched pass; list pre-existing failures in the report.
+1. If on main, master, dev or a protected branch, stop and create a branch with the `using-git-worktrees` skill first. Then run the project's test, format, lint and typecheck commands yourself, in the worktree (heavy commands through `remote-run` where your role says so), and fix what fails. Find them in `AGENTS.md`, `package.json` scripts or the toolchain's config (`rustfmt.toml`, `pyproject.toml`, `.golangci.yml`). If the project has none of format, lint or typecheck, say so in your report. Open the PR once every test that passes on main passes; list pre-existing failures in the report.
 
 2. Skip any self review: review comes from fresh eyes, as the global CLAUDE.md says.
 
@@ -52,7 +52,7 @@ Wait with `gh pr checks <N> --watch`, then read `gh pr view <N> --json statusChe
 
 If CI did not pass, fix what your diff caused, push a new commit and repeat. Report a job that also fails on main.
 
-Once CI is green, mark the PR ready and request review as the global CLAUDE.md says.
+Outside a Batuta workspace, once CI is green, mark the PR ready and request review as the global CLAUDE.md says; in Batuta the Orchestrator does both.
 
 6. If this was a change to a webapp, spin up the server and the ui in a demo localhost link and report the link so that I can review the changes. In a worktree, copy the gitignored env or config files the server needs to start.
 
