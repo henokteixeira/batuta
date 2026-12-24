@@ -11,3 +11,5 @@ Considered options: two roles, with the Definer dispatching, rejected because th
 Amended 2026-10-28: the high-autonomy round is back, at Henok's request. When the round note says so, the concurrency limit gives way to the machine's free memory; held slices and the one-grilling limit stay.
 
 Amended 2026-12-23 by ADR 0016: the Orchestrator runs on Opus at effort medium.
+
+Amended 2026-12-24 by ADR 0018: light-track PRs also get the Reviewer.

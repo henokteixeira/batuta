@@ -107,7 +107,7 @@ The agent that runs one ticket, from its own plan to the PR, and dies with the P
 _Avoid_: worker, implementer, dev agent
 
 **Reviewer**:
-The agent that reviews one full-track PR knowing only the ticket and the diff: three axes, falsification of the critical tests, one review on the PR. It never edits and dies with the PR. Revisor on the canvas.
+The agent that reviews one PR, on either track, knowing only the ticket and the diff: three axes, falsification of the critical tests, one review on the PR. It never edits and dies with the PR. Revisor on the canvas.
 _Avoid_: checker, verifier, QA
 
 **Question round**:
@@ -117,7 +117,7 @@ _Avoid_: round (that is the batch of work), interview, Q&A session
 ### Work items
 
 **Track**:
-How much process a ticket gets. Light: estimate 1 or 2, low risk, no domain rule; no written plan, the automated GitHub review. Full: everything else; a written plan and the Reviewer. The Definer proposes it, Henok confirms.
+How much process a ticket gets. Light: estimate 1 or 2, low risk, no domain rule; no written plan. Full: everything else; a written plan. Both get the Reviewer. The Definer sets it.
 _Avoid_: lane, tier, mode
 
 **Critical code**:

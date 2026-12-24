@@ -23,7 +23,7 @@ The conductor's baton. This repository holds Henok's workflow for agents inside 
 
 ## How the work splits
 
-Henok brings everything to the Definer, confirms each ticket's rule and track, and orders the manifest. The Orchestrator dispatches it: each ticket to an executor that plans and opens a PR of at most 300 lines. A light ticket gets the GitHub review; a full one gets a Reviewer with no context. Henok merges every PR. Details in `docs/workflow.md`.
+Henok brings everything to the Definer, confirms each ticket's rule, scope and risk, and orders the manifest. The Orchestrator dispatches it: each ticket to an executor that plans and opens a PR of at most 300 lines. Every PR gets a Reviewer with no context. The Orchestrator merges the low- and medium-risk ones into `dev`; Henok merges the rest. Details in `docs/workflow.md`.
 
 ## Installing on a new machine
 
