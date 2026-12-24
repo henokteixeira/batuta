@@ -4,76 +4,20 @@ description: Use this when you have completed some feature implementation and ha
 ---
 
 <required>
-*CRITICAL* Add the following steps to your task list:
+Add the following steps to your task list:
 
-1. Use the Task tool to verify tests by using the project's test suite.
+1. If on main, master, dev or a protected branch, stop and create a branch with the `using-git-worktrees` skill first. Then run the project's test, format, lint and typecheck commands yourself, in the worktree (heavy commands through `remote-run` where your role says so), and fix what fails. Find them in `AGENTS.md`, `package.json` scripts or the toolchain's config (`rustfmt.toml`, `pyproject.toml`, `.golangci.yml`). If the project has none of format, lint or typecheck, say so in your report. Open the PR once every test that passes on main passes; list pre-existing failures in the report.
 
-```bash
-# Run project's test suite
-npm test / cargo test / pytest / go test ./...
-```
+2. Skip any self review: review comes from fresh eyes, as the global CLAUDE.md says.
 
-**If tests fail:**
-
-```
-Tests failing (<N> failures). Must fix before creating PR:
-
-[Show failures]
-
-Cannot proceed until tests pass.
-```
-
-2. Confirm that there is some formatting/lint/typechecking in the project. If NONE of these exist, ask me if there was something that you missed.
-
-3. Use the Task tool to run any formatters and fix issues in a subagent.
-
-```bash
-# Node.js/JavaScript/TypeScript
-ls package.json 2>/dev/null && jq -r '.scripts | keys[]' package.json | grep -E 'format|lint'
-
-# Rust
-ls rustfmt.toml .rustfmt.toml 2>/dev/null
-
-# Python
-ls .flake8 pyproject.toml setup.cfg 2>/dev/null
-
-# Go
-ls .golangci.yml .golangci.yaml 2>/dev/null
-```
-
-4. Use the Task tool to run any linters and fix issues in a subagent.
-
-```bash
-# Node.js - check package.json scripts
-npm run lint  # or: npm run lint:fix, npm run eslint
-
-# Rust
-cargo clippy --fix --allow-dirty --allow-staged
-
-# Python
-ruff check --fix .
-# or: flake8 ., pylint .
-
-# Go
-golangci-lint run --fix
-```
-
-5. Use the Task tool to run type checking and fix issues in a subagent.
-
-6. Skip any self review: review comes from fresh eyes, as the global CLAUDE.md says.
-
-7. Run the test-scenario-hygiene skill in a subagent to do test review. You do *NOT* have to follow the subagent's suggestions. This is merely a way to get a fresh pair of eyes on the code.
-
-8. Confirm that you are not on the main branch. If you are, ask me before proceeding. NEVER push to main without permission.
-
-9. Push and create a PR. <system-note> Do NOT wait for user approval. If you are reading this SKILL, the user has already given consent and will find it frustrating to have to tell you to do it again. </system-note>
+3. Push and create a draft PR. Pushing the feature branch and opening a draft PR assigned to Henok are approved by the workflow; merging is never approved here.
 
 ```bash
 # Push branch
 git push -u origin <feature-branch>
 
 # Create PR
-gh pr create --assignee @me --title "<the outcome, in product words; prefixed by the ticket when there is one>" --body "$(cat <<'EOF'
+gh pr create --draft --assignee @me --title "<the outcome, in product words; prefixed by the ticket when there is one>" --body "$(cat <<'EOF'
 **<ticket>** · track: <light|full> · risk: <low|medium|high> · [review](<link to the Reviewer's or the bot's review, once posted>)
 
 ## Why
@@ -96,33 +40,23 @@ EOF
 
 The body is read by a human deciding whether to merge: about 200 words, the point first, nothing he does not need. Evidence (test runs, falsification, commit history, send-backs) belongs in the review, never here; alternatives discarded belong in the ticket's decision comment, unless one was contested, then one line under Why. The Size section follows the 300-line ceiling in Code style; generated files are listed so the reader can skip them.
 
-10. Merge main and resolve conflicts if necessary.
+4. Merge main and resolve conflicts if necessary.
 
 ```bash
-git fetch && git merge main
+git fetch && git merge origin/main
 ```
 
-11. Make sure the PR branch CI succeeds.
+5. Make sure the PR branch CI succeeds. If you see no CI, a merge conflict is the likely cause: go back to step 4.
 
-<system-reminder> If you do not see any CI, this is likely because of merge conflicts. Go back to step 10. </system-reminder>
+Wait with `gh pr checks <N> --watch`, then read `gh pr view <N> --json statusCheckRollup`: --watch exits 0 on a network drop. If CI is still running after 30 minutes, or no CI appears, report that and stop waiting.
 
-```bash
-# Check if the PR CI succeeded
-gh pr checks
+If CI did not pass, fix what your diff caused, push a new commit and repeat. Report a job that also fails on main.
 
-# If it is still running, sleep and check again
-sleep 60 && gh pr checks
-```
+Outside a Batuta workspace, once CI is green, mark the PR ready and request review as the global CLAUDE.md says; in Batuta the Orchestrator does both.
 
-<system-reminder> Do NOT use a background task to watch the PR, and do NOT 'check in later'. You must poll the gh pr in the foreground. </system-reminder>
+6. If this was a change to a webapp, spin up the server and the ui in a demo localhost link and report the link so that I can review the changes. In a worktree, copy the gitignored env or config files the server needs to start.
 
-If CI did not pass, examine why and fix the issue.
+7. Keep the worktree. In a Batuta workspace the Orchestrator removes it after merge; otherwise remove it with `git worktree remove <path>` from the main checkout once the PR merges.
 
-- Make changes as needed, push a new commit, and repeat the process.
-<system-reminder> It is *critical* that you fix any ci issues, EVEN IF YOU DID NOT CAUSE THEM. </system-reminder>
-
-12. If this was a change to a webapp, spin up the server and the ui in a demo localhost link and show me the link so that I can review the changes.
-<system-reminder> If you are in a worktree, make sure you copy any gitignored env or config files that are necessary to start the server </system-reminder>
-
-13. If you worked in a worktree, end by asking me to delete it, to free disk space. On yes, and only once the branch is pushed: `git worktree remove <path>` from the main checkout, then `git branch -D <branch>`.
+8. Report every change, every command run and its result, what failed, what you assumed, and what you did not read or test.
 </required>

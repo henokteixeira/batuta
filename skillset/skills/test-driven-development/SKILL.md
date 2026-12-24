@@ -4,22 +4,16 @@ description: Use when implementing any feature or bugfix, before writing impleme
 ---
 
 <required>
-*CRITICAL* Add the following steps to your task list:
+Add the following steps to your task list:
 
-1. Write failing tests (RED phase)
+1. Write failing tests (RED phase). If you have more than one test to write, write all of them before moving to the GREEN phase.
 
-2. Create a subagent using the nori-task-runner to evaluate test quality.
-- Ensure that each test does not just test mocks. If it does, remove the test and try again.
-- Ensure each test does not test implementation detail. If it does, rewrite the test so that it tests boundary behavior.
-- Ensure each test does not test data structure format or types. If it does, remove the test and try again.
-- Ensure each test does not test for removed behavior. For example, if some behavior has been deprecated, do not write a test that simply confirms the behavior no longer works.
-- Evaluate if the test treats the interior of the test boundary as a blackbox. You should not know anything about interior variables, function calls, or control flow.
+2. Check each test against the `testing-anti-patterns` skill yourself, and rewrite or remove the ones that fail it.
 
-3. Verify the test fails due to the behavior of the application, and NOT due to the test.
-<system-reminder>If you have more than one test that you need to write, you should write all of them before moving to the GREEN phase.</system-reminder>
+3. Verify the test fails due to the behavior of the application, and not due to the test.
 4. Write the minimal amount of code necessary to make the test pass (GREEN phase)
 5. Verify the test now passes due to the behavior of the application.
-    - If you go through three loops without making progress, switch to running `{{skills_dir}}/creating-debug-tests-and-iterating`
+    - If you go through three loops without making progress, switch to diagnosing-bugs
 6. Refactor the code to clean it up.
 7. Verify tests still pass.
 </required>
