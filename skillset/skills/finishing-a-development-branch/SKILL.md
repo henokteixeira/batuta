@@ -18,7 +18,7 @@ git push -u origin <feature-branch>
 
 # Create PR
 gh pr create --draft --assignee @me --title "<the outcome, in product words; prefixed by the ticket when there is one>" --body "$(cat <<'EOF'
-**<ticket>** · track: <light|full> · risk: <low|medium|high> · [review](<link to the Reviewer's or the bot's review, once posted>)
+**<ticket>** · track: <light|full> · risk: <low|medium|high> · [review](<link to the Reviewer's review, once posted>)
 
 ## Why
 <the ticket's rule, as Henok confirmed it> — <what was wrong or missing>
@@ -38,7 +38,7 @@ EOF
 )"
 ```
 
-The body is read by a human deciding whether to merge: about 200 words, the point first, nothing he does not need. Evidence (test runs, falsification, commit history, send-backs) belongs in the review, never here; alternatives discarded belong in the ticket's decision comment, unless one was contested, then one line under Why. The Size section follows the 300-line ceiling in Code style; generated files are listed so the reader can skip them.
+The body is read by a human deciding whether to merge: about 200 words, the point first, nothing he does not need. Evidence (test runs, falsification, commit history, send-backs) belongs in the review, never here; alternatives discarded belong in the ticket's decision comment, unless one was contested, then one line under Why. The Size section follows the 300-line ceiling in Code style, and says why when it uses the 345 tolerance; generated files are listed so the reader can skip them.
 
 4. Merge main and resolve conflicts if necessary.
 

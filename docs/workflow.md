@@ -2,7 +2,7 @@
 
 ## In one sentence
 
-You and the Definer define tickets and write the manifest; the Orchestrator dispatches each ticket to an executor, which plans, builds and opens a PR; a reviewer with no context reviews full-track PRs; you merge every one.
+You and the Definer define tickets and write the manifest; the Orchestrator dispatches each ticket to an executor, which plans, builds and opens a PR; a reviewer with no context reviews every PR; the Orchestrator merges the low- and medium-risk ones into `dev`, and you merge the rest.
 
 ## The canvas
 
@@ -15,10 +15,10 @@ One workspace per project (Shema: `~/Documents/programming/obt`). In it:
 
 ## A round
 
-1. Bring everything to the Definer. You confirm each ticket's rule and track.
+1. Bring everything to the Definer. You confirm each ticket's rule and scope; it settles the technical details.
 2. The Definer writes the manifest in `round`. `/clear` the Orquestrador and say `go`.
-3. Each ticket goes to an executor. Light track: no plan, GitHub review. Full track: written plan, then the Reviewer.
-4. `for you` gets `Review and merge <PR URL>`. You test by hand and merge, or answer `R: changes: <what>`.
+3. Each ticket goes to an executor. Light track: no plan. Full track: written plan. Both then go to the Reviewer.
+4. Low or medium risk into `dev`: the Orquestrador merges once the Reviewer approves and CI is green, and you test on `dev` or at release. The rest: `for you` gets `Review and merge <PR URL>`; you test by hand and merge, or answer `R: changes: <what>`.
 5. A defect the round introduced is fixed in the round. A pre-existing one goes to `findings` for the Definer.
 6. The round closes with a `state · <date>` note.
 
