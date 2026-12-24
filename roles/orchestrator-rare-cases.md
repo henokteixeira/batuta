@@ -14,7 +14,7 @@ Before anything: `gh pr list --state all`, the round log to its end, and `maestr
 
 ## Henok away, a verified-green blocker unmerged
 
-Branch the dependent slice off the blocker's head and target its PR at that branch; one `Review and merge` line per PR, naming its base and the merge order.
+Branch the dependent slice off the blocker's head and target its PR at that branch; one `Review and merge` line per PR, naming its base and the merge order. Once the blocker merges, retarget the dependent PR with `gh pr edit <M> --base <base>` before it can merge.
 
 ## A PR Henok closes without merging
 

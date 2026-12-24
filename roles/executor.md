@@ -24,7 +24,7 @@ Heavy commands run on the remote machine: the test suite, analysis, lint and met
 
 ## Finish
 
-- Open the PR as a draft with `finishing-a-development-branch`, assigned to Henok, no reviewer requested, the ticket identifier in the branch name. Its Test by hand says what Henok does to see the change working, or why there is nothing to test by hand.
+- Open the PR as a draft with `finishing-a-development-branch`, against the base branch the Orchestrator sent, assigned to Henok, no reviewer requested, the ticket identifier in the branch name. Its Test by hand says what Henok does to see the change working, or why there is nothing to test by hand.
 - You never review your own diff. The reviewer comments on the PR: fix each finding on your ticket's code, or answer it on the PR when you disagree.
 - Red CI on your PR is yours to fix when your diff caused it. A job that also fails on main goes in your report with the failing job.
 

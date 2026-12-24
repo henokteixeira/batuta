@@ -10,14 +10,14 @@ Add the following steps to your task list:
 
 2. Skip any self review: review comes from fresh eyes, as the global CLAUDE.md says.
 
-3. Push and create a draft PR. Pushing the feature branch and opening a draft PR assigned to Henok are approved by the workflow; merging is never approved here.
+3. Push and create a draft PR. Pushing the feature branch and opening a draft PR assigned to Henok are approved by the workflow; merging is never approved here. `<base>` is the branch the worktree was cut from: the one your role names, otherwise the one the repo's `AGENTS.md` names for feature PRs, otherwise main.
 
 ```bash
 # Push branch
 git push -u origin <feature-branch>
 
 # Create PR
-gh pr create --draft --assignee @me --title "<the outcome, in product words; prefixed by the ticket when there is one>" --body "$(cat <<'EOF'
+gh pr create --draft --base <base> --assignee @me --title "<the outcome, in product words; prefixed by the ticket when there is one>" --body "$(cat <<'EOF'
 **<ticket>** · track: <light|full> · risk: <low|medium|high> · [review](<link to the Reviewer's review, once posted>)
 
 ## Why
@@ -43,7 +43,7 @@ The body is read by a human deciding whether to merge: about 200 words, the poin
 4. Merge main and resolve conflicts if necessary.
 
 ```bash
-git fetch && git merge origin/main
+git fetch && git merge origin/<base>
 ```
 
 5. Make sure the PR branch CI succeeds. If you see no CI, a merge conflict is the likely cause: go back to step 4.
@@ -52,7 +52,7 @@ Wait with `gh pr checks <N> --watch`, then read `gh pr view <N> --json statusChe
 
 If CI did not pass, fix what your diff caused, push a new commit and repeat. Report a job that also fails on main.
 
-Outside a Batuta workspace, once CI is green, mark the PR ready and request review as the global CLAUDE.md says; in Batuta the Orchestrator does both.
+Outside a Batuta workspace, once CI is green and the fresh reviewer has no open finding, mark the PR ready; in Batuta the Orchestrator does it.
 
 6. If this was a change to a webapp, spin up the server and the ui in a demo localhost link and report the link so that I can review the changes. In a worktree, copy the gitignored env or config files the server needs to start.
 

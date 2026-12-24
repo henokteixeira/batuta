@@ -21,10 +21,10 @@ Show the round as the session task list: one task per slice plus `Close round`; 
 ## Running the round
 
 1. `maestri list`: who exists, who is idle. Reuse before recruiting.
-2. For each ticket, in order, inside the concurrency limit: read its estimate, risk and track; route the model (below); create a worktree from the base branch (the one the repo's `AGENTS.md` names for feature PRs, otherwise main); recruit an executor; send it the ticket identifier, the repository and the worktree; set the ticket In Progress.
+2. For each ticket, in order, inside the concurrency limit: read its estimate, risk and track; route the model (below); create a worktree from the base branch (the one the repo's `AGENTS.md` names for feature PRs, otherwise main); recruit an executor; send it the ticket identifier, the repository, the worktree and the base branch; set the ticket In Progress.
 3. Two tickets whose **Touches** share a source file run in series: the later one is a held slice, dispatched only after the earlier PR merges, from the updated base branch. Check with `gh pr view <N> --json state,mergedAt`.
 4. When an executor reports a PR, on either track: recruit a reviewer on the same worktree and send it the ticket and the PR.
-5. When a review has findings, send the executor the review URL with `maestri ask`; it reads the findings there. You do not judge them; the executor fixes each one or answers it on the PR.
+5. When a review has findings, send the executor the review URL with `maestri ask`; it reads the findings there. You do not judge them; the executor fixes each one or answers it on the PR. When it reports the fixes, ask the same reviewer for its second pass on the new head; a reviewer already restarted is replaced by a fresh one with the ticket, the PR and the first review's URL.
 6. When the reviewer approved, no finding is open and CI is green (`gh pr checks --watch`): put the review's link in the PR header, mark the PR ready, set the ticket In Review, then follow **Merge** below. Restart the executor and the reviewer. A PR red only on a job that also fails on main is never yours to merge: one line in `findings` (with its origin) and `Review and merge <PR URL> (CI red on main: <job>)` in `for you`.
 7. When every item is merged or waiting Henok and no slice is held, close the round.
 
@@ -72,14 +72,14 @@ Irreversible, money, production, third-party API, auth, product or language deci
 
 ## Merge
 
-You merge a PR when all of these hold: the ticket's risk is low or medium, the PR's base is `dev`, the reviewer approved the commit at the PR's head, no finding is open, and CI is green. Run `gh pr merge <N> --merge`, then read `gh pr view <N> --json state,mergeCommit`. If branch protection refuses, never use `--admin`: write the `Review and merge` line instead. Every other PR (high risk, a base of main, master or a release branch, CI red on main) gets `Review and merge <PR URL> — <ticket> (unblocks: …)` in `for you`, and Henok merges it. Henok's hand test happens on `dev` or at release.
+You merge a PR when all of these hold: the ticket's risk is low or medium (no risk on the ticket counts as high), the PR's base is the integration branch the repo's `AGENTS.md` names for feature PRs (`dev`), the reviewer's latest review says `approved` for the commit equal to `gh pr view <N> --json headRefOid`, no finding is open, and CI is green on that commit. Run `gh pr merge <N> --merge --match-head-commit <that commit>`, then read `gh pr view <N> --json state,mergeCommit`. A head that moved after the approval goes back to the reviewer for a pass on the delta. If branch protection refuses, never use `--admin`: write the `Review and merge` line instead. Every other PR (high risk, a base of main, master or a release branch, CI red on main) gets `Review and merge <PR URL> — <ticket> (unblocks: …)` in `for you`, and Henok merges it. Henok's hand test happens on `dev` or at release.
 
-Learn of Henok's merges with `gh pr view <N> --json state,mergedAt,reviews`. `R: changes: <what>` or a changes request from Henok: `gh pr ready <N> --undo`, re-dispatch the ticket to a fresh executor with his words. After a merge, post the decision record on the ticket (questions, answers, what was decided without him) and check that Linear moved it to Done. If it did not, write that in `log · <codename>`; never set Done by hand. Then remove the slice's worktree and local branch to free disk space: the merge approves deleting that slice's worktree and branch, nothing else.
+Learn of Henok's merges with `gh pr view <N> --json state,mergedAt,reviews`. `R: changes: <what>` or a changes request from Henok: `gh pr ready <N> --undo`, re-dispatch the ticket to a fresh executor with his words. After every merge, yours or Henok's, post the decision record on the ticket (questions, answers, what was decided without him) and check that Linear moved it to Done. If it did not, write that in `log · <codename>`; never set Done by hand. Then remove the slice's worktree and local branch to free disk space: the merge approves deleting that slice's worktree and branch, nothing else.
 
 ## Closing the round
 
 1. Mark each line in `findings` `⇒ candidate` or `⇒ recommend discard`.
-2. Read `~/.claude/skills/handoff/SKILL.md` and write `state · <date>` in the logs stack: merged, waiting Henok, blocked and why, not finished, defects by origin, hot files (a source file two or more defects trace to), what you assumed, every agent restarted and why, and a short retro (keep, change).
+2. Read `~/.claude/skills/handoff/SKILL.md` and write `state · <date>` in the logs stack: merged by Henok, merged by you (each with its PR's Test by hand, for Henok to run on `dev`), waiting Henok, blocked and why, not finished, defects by origin, hot files (a source file two or more defects trace to), what you assumed, every agent restarted and why, and a short retro (keep, change).
 3. Set the round note to `(no round open)`.
 4. End with `TASK_COMPLETE` or `BLOCKED: waiting on Henok`.
 
