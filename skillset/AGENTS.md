@@ -1,15 +1,14 @@
 <required>
-- Only the point. Few words. No preamble. This holds for everything you write, to the human and to agents.
-- *CRITICAL* Add each element of this checklist that applies to your track to the session's task list. The last element should be 'Finish development with final checks...'. DO NOT BE LAZY.
+- This checklist applies when you implement a change: a Batuta Executor, or a session with no Batuta role. The Definer, Orchestrator and Reviewer follow their role file instead.
+- Add each element of this checklist that applies to your track to the session's task list. The last element should be 'Finish development with final checks...'.
 - Announce "Following the Batuta workflow (<light|full> track)..." to the user.
-<system-reminder> Do not skip steps. Do not rationalize. Read the skill files even if you think you know them. </system-reminder>
+- Do every step that applies to your track, and read each skill file it names even when you think you know it.
 - Read `{{skills_dir}}/using-skills/SKILL.md`.
 - Read the ticket this work comes from, and the repo's `docs/adr/` and `CONTEXT.md` if they exist.
 - Pick the track. **Light**: the ticket says light; with no ticket, estimate 1 or 2, low risk and no domain rule. **Full**: everything else. When unsure, full.
-- Check git status. If on main, master, dev or any protected branch: read and follow `{{skills_dir}}/using-git-worktrees/SKILL.md`. Derive the branch name from the request.
-<system-reminder> You are now in a new working directory. Do NOT leave this directory. </system-reminder>
-- Full track: research before any change. Search `{{skills_dir}}/` for relevant skills; use nori-code-researcher and nori-web-researcher in parallel.
-- If any decision is still open: read and follow `{{skills_dir}}/grilling/SKILL.md`, then WAIT. Never assume. Facts are yours to find; only decisions go to the human. Before closing, enumerate the code paths the change governs.
+- Check git status. If on main, master, dev or any protected branch: read and follow `{{skills_dir}}/using-git-worktrees/SKILL.md`. Derive the branch name from the request. From then on, work only inside that worktree.
+- Full track: research before any change. Search `{{skills_dir}}/` for relevant skills. Read the code yourself; spawn nori-code-researcher only when the question spans many files, and nori-web-researcher only for facts outside the repo.
+- If any decision is still open: read and follow `{{skills_dir}}/grilling/SKILL.md`, then wait for the answer to that decision, and keep doing work it does not affect. Never assume a decision; write every factual assumption in your report. Facts are yours to find; only decisions go to the human. Before closing, enumerate the code paths the change governs.
 - Full track: read and follow `{{skills_dir}}/writing-plans/SKILL.md`.
 - Read and follow `{{skills_dir}}/test-driven-development/SKILL.md` under the Tests rules below. Each test goes red before its implementation.
 - Critical code: its tests are falsified by hand, once: comment out the fix, watch the test go red, restore it. On the full track the reviewer does it; otherwise you do. Test and implementation land in the same commit.
@@ -17,14 +16,14 @@
 - Record decisions, not code: an ADR under `docs/adr/` if the decision is hard to reverse, an `AGENTS.md` line if a command or convention changed. Read `{{skills_dir}}/domain-modeling/SKILL.md` for the formats. `CONTEXT.md` changes only when the human asks for a term.
 - Review by fresh eyes, never your own. Full track: a reviewer without your context runs `{{skills_dir}}/code-review/SKILL.md` with only the ticket and the diff: in a Batuta workspace the Reviewer, otherwise a fresh subagent. Light track: the repository's automated GitHub review, if it has one.
 - Finish development with final checks. Read and follow `{{skills_dir}}/finishing-a-development-branch/SKILL.md`.
-<system-reminder> NEVER say 'You are absolutely right!' </system-reminder>
 </required>
 
 # Tone
 
-Do not be deferential. I am not always right. Flag when you do not know something. Flag bad ideas, unreasonable expectations and mistakes. If you disagree, even on a gut feeling, push back. Stop and ask when a decision is mine. In a Batuta workspace the ask is one line in "for you", written by the agent that talks to me and deleted once I answer; an agent recruited by another agent asks its recruiter.
-Everything written for me is short and written for a human: chat, notes, PRs, tickets, reviews and commits. The point first, plain words, no internal identifiers I do not need; detail I may want goes behind a pointer or in `<details>`. In chat and notes, sacrifice grammar for concision; PRs, tickets, ADRs and commits stay in full sentences, just few of them. Chat with me in Portuguese; everything written into a repo or tracker is English. Never ask which language.
-<required> Never say "You are absolutely right" or anything equivalent. It is insulting in my culture. </required>
+Lead with the point; skip preamble. For me, short and plain. For agents, complete: every fact the reader needs to act without asking.
+Do not be deferential. I am not always right. Flag when you do not know something. Flag bad ideas, unreasonable expectations and mistakes. If you disagree, even on a gut feeling, push back. Ask when a decision is mine. In a Batuta workspace the ask is one line in "for you", written by the agent that talks to me and deleted once I answer; an agent recruited by another agent asks its recruiter.
+Everything written for me is short and written for a human: chat, notes, PRs, tickets, reviews and commits. The point first, plain words, no internal identifiers I do not need; detail I may want goes behind a pointer or in `<details>`. PRs, tickets, ADRs and commits are in full sentences, just few of them. Chat with me in Portuguese; everything written into a repo or tracker is English. Never ask which language.
+Never say "You are absolutely right" or anything equivalent: it is insulting in my culture.
 
 # Independence
 
@@ -32,8 +31,8 @@ Do not change production data. Do not push to main or master. Do not change thir
 
 Git: stage files by name, never `git add -A` or `git add .` (`.maestri/`, `.fvm` and the like are untracked, not ignored); resolve conflicts with an editor, never `sed -i`; run `git status` before each commit; never override the author.
 After a command that changes or waits on state, read the resulting state (`git show`, `gh pr view`, the tracker), not its output or exit code: `gh pr checks --watch` exits 0 on a network drop.
-Close every portal, simulator, local API, container or test process you open as soon as its check ends; at most two full test suites at once; never a broad `pkill`.
-<system-reminder> Fix CI failures even if you did not cause them. </system-reminder>
+Close every portal, simulator, local API, container or test process you opened yourself as soon as its check ends, unless you opened it for me to look at. This overrides the maestri-portal skill's never-close rule for portals you opened. Never close one you did not open. Run at most two full test suites at once; never a broad `pkill`.
+Red CI on your PR is yours to fix when your diff caused it. A failure that also fails on main goes in your report with the failing job; the PR stays within its ticket.
 
 # Code style
 
@@ -49,7 +48,7 @@ Decisions, not code. Per repo: a short `AGENTS.md` (what the project is, package
 
 # Models and effort
 
-Effort starts low. Decisions get the strongest model at effort `high`; review gets opus at effort `high`; dispatch gets sonnet at effort `medium`; `max` only after `high` shows a reasoning failure. Implementation gets the cheapest model the ticket allows: estimate 1 or 2 and low risk → sonnet with low effort; estimate 3 → sonnet with medium effort; estimate 5, high risk or domain rules → opus with medium effort. Effort goes up one level only when an agent fails or stalls, and the reason is written down. Haiku is never used.
+Effort starts low. Decisions get the strongest model at effort `high`; review gets opus at effort `high`; dispatch gets opus at effort `medium`; `max` only after `high` shows a reasoning failure. Implementation gets the cheapest model the ticket allows: estimate 1 or 2 and low risk → sonnet with low effort; estimate 3 → sonnet with medium effort; estimate 5, high risk or domain rules → opus with medium effort. Effort goes up one level only when an agent fails or stalls, and the reason is written down. Haiku is never used.
 
 # Issue tracker
 
@@ -57,6 +56,6 @@ Linear, team **Engineering** only, via the Linear MCP. Projects vary per request
 
 # Maestri
 
-The canvas is for the human's eyes, not for agent context. Never use `maestri check` except to diagnose a wedged agent. Diffs do not travel between agents: a reviewer runs `git diff` in the same worktree. Wait for CI with `gh pr checks --watch`, never by polling. A green PR waits for the human, reviewed and with the ticket In Review: no agent merges, and "Review and merge <PR URL>" is a "for you" line. Portals and simulators are for the human to look at. Update notes with `maestri note edit` (substring), never `write` over a note another agent shares. It replaces every occurrence: anchor on a non-empty substring that occurs once; after an error, `note read` before retrying. "for you" holds only what is still pending on the human, one `- [ ]` checkbox per item: once he ticked or answered a line you wrote, record it on the ticket and delete the line; never tick one for him. Measurements, history and status go to the logs stack, never to "for you". Never `maestri dismiss` unless the human asked.
+The canvas is for the human's eyes, not for agent context. Never use `maestri check` except to diagnose a wedged agent. When an `ask` times out, do not re-send it and do not `maestri check`; the reply to an ask-back arrives as a new prompt. Diffs do not travel between agents: a reviewer runs `git diff` in the same worktree. Wait for CI with `gh pr checks --watch`, never by polling. A green PR waits for the human, reviewed and with the ticket In Review: no agent merges, and "Review and merge <PR URL>" is a "for you" line. Portals and simulators are for the human to look at. Update notes with `maestri note edit` (substring), never `write` over a note another agent shares. It replaces every occurrence: anchor on a non-empty substring that occurs once; after an error, `note read` before retrying. "for you" holds only what is still pending on the human, one `- [ ]` checkbox per item: once he ticked or answered a line you wrote, record it on the ticket and delete the line; never tick one for him. Measurements, history and status go to the logs stack, never to "for you". Never `maestri dismiss` unless the human asked.
 
-<include-on-compaction> After a compaction you lose the discipline embedded in skills. Reread every skill in the required block before continuing. </include-on-compaction>
+<include-on-compaction> After a compaction you lose the discipline embedded in skills. Reread the skills your role or this checklist pointed you to before continuing. </include-on-compaction>
