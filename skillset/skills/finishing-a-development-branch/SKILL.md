@@ -40,7 +40,7 @@ EOF
 
 The body is read by a human deciding whether to merge: about 200 words, the point first, nothing he does not need. Evidence (test runs, falsification, commit history, send-backs) belongs in the review, never here; alternatives discarded belong in the ticket's decision comment, unless one was contested, then one line under Why. The Size section follows the 300-line ceiling in Code style, and says why when it uses the 345 tolerance; generated files are listed so the reader can skip them.
 
-4. Merge main and resolve conflicts if necessary.
+4. Merge `<base>` and resolve conflicts if necessary.
 
 ```bash
 git fetch && git merge origin/<base>
