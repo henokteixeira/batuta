@@ -66,20 +66,20 @@ Issue the three sub-agent calls together, in the foreground, and aggregate the r
 
 - The full diff command and commit list.
 - The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
-- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Under 400 words."
+- The brief: "Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces. Report every finding; one short paragraph per finding, no preamble."
 
 **Spec sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The path or fetched contents of the spec.
-- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+- The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Report every finding; one short paragraph per finding, no preamble."
 
 **Attack sub-agent prompt** should include:
 
 - The diff command and commit list.
 - The spec, when there is one, marked as the description of intent and not as the definition of correct.
 - The **high-risk classes the diff touches** and their lenses, pasted in full from the list below. A diff touches a class when it changes a migration or a schema, transforms or deletes customer data, changes authentication or authorisation, changes money or billing, changes a public API contract, changes a third-party integration, or changes concurrency or a queue.
-- The brief: "You are not reviewing this change. You are trying to make it produce a wrong result. Report only concrete failure scenarios: the input, state or sequence; the step that goes wrong; and what happens instead of what should happen. End each one with the single line of evidence that would confirm it. Do not report style, naming, missing tests, or anything you cannot state as a scenario. Look first at: a value at or past a boundary; a second call, a retry, or two callers at once; another route, job, command or migration that reaches the same rule or the same data without this change; an error path that is swallowed; a value that is absent, empty, zero, negative or very large; state and rows that already exist. If you find nothing, say so and name the three things you tried hardest to break. Under 400 words."
+- The brief: "You are not reviewing this change. You are trying to make it produce a wrong result. Report only concrete failure scenarios: the input, state or sequence; the step that goes wrong; and what happens instead of what should happen. End each one with the single line of evidence that would confirm it. Do not report style, naming, missing tests, or anything you cannot state as a scenario. Look first at: a value at or past a boundary; a second call, a retry, or two callers at once; another route, job, command or migration that reaches the same rule or the same data without this change; an error path that is swallowed; a value that is absent, empty, zero, negative or very large; state and rows that already exist. If you find nothing, say so and name the three things you tried hardest to break. Report every finding; one short paragraph per finding, no preamble."
 
 The lenses, by class:
 

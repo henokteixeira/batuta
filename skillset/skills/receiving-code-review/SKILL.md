@@ -11,8 +11,6 @@ Code review requires technical evaluation, not emotional performance.
 
 **Core principle:** Fetch feedback → Verify → Implement → Re-test → Push updates.
 
-**Announce at start:** "I'm using the Nori Receiving Code Review skill to handle this feedback."
-
 ## The Process
 
 ### Step 0: Create Todo List
@@ -21,7 +19,7 @@ Code review requires technical evaluation, not emotional performance.
 
 ```
 - [ ] Fetch and read all PR comments
-- [ ] Clarify unclear items (if any)
+- [ ] Put unclear items to whoever gave you this feedback to address (in a Batuta workspace, your recruiter) (if any)
 - [ ] Fix item 1: [description]
 - [ ] Fix item 2: [description]
 ...
@@ -42,7 +40,10 @@ Code review requires technical evaluation, not emotional performance.
 
 ```bash
 # View all comments (review + general)
-gh pr view [PR-NUMBER] --comments
+gh pr view <N> --comments
+
+# Inline review comments
+gh api --paginate repos/<owner>/<repo>/pulls/<N>/comments
 ```
 
 **Read completely before reacting.**
@@ -56,17 +57,7 @@ gh pr view [PR-NUMBER] --comments
 - [ ] Does this break existing functionality?
 - [ ] Is there a reason for the current implementation?
 
-**CRITICAL:** If ANY item is unclear, STOP. Ask for clarification on ALL unclear items before implementing ANYTHING.
-
-**Example:**
-
-```
-User: "Fix items 1-6"
-You understand 1,2,3,6. Unclear on 4,5.
-
-✅ "Understand 1,2,3,6. Need clarification on 4 and 5 before implementing."
-❌ Implement 1,2,3,6 now, ask about 4,5 later
-```
+Implement the items you understand. Put each unclear item to whoever gave you this feedback to address (in a Batuta workspace, your recruiter), quoting it, and leave it until answered.
 
 ### Step 3: Implement Changes
 
@@ -92,7 +83,7 @@ If unused: "This endpoint isn't called. Remove it (YAGNI)?"
 
 ### Step 4: Run Tests, Lint, and Format
 
-**Reference finishing-a-development-branch skill (Steps 1-2):**
+**Reference finishing-a-development-branch skill (Step 1):**
 
 See `{{skills_dir}}/finishing-a-development-branch/SKILL.md`
 
@@ -112,57 +103,41 @@ See `{{skills_dir}}/finishing-a-development-branch/SKILL.md`
 git push
 ```
 
-### Step 6: Summary and Next Action
+### Step 6: Report
 
-**Report what changed:**
-
-"Code review feedback addressed:
-
-- Fixed [item 1]: [brief description]
-- Fixed [item 2]: [brief description]
-  ...
-
-Changes pushed to PR. Options:
-
-1. **Done** - PR is ready for re-review
-2. **More feedback** - Additional changes needed
-3. **Show changes** - Review diffs before marking done
-
-Which would you like?"
+Report every item: fixed (what changed), pushed back (why), not addressed (why), and which tests you ran.
 
 ## Quick Reference Checklist
 
 - [ ] Create task list items for all feedback items
-- [ ] Fetch PR comments (`gh pr view --comments`)
-- [ ] Clarify ALL unclear items before implementing ANY
+- [ ] Fetch PR comments (`gh pr view <N> --comments`) and inline comments (`gh api --paginate repos/<owner>/<repo>/pulls/<N>/comments`)
+- [ ] Implement what you understand; put unclear items to whoever gave you this feedback to address (in a Batuta workspace, your recruiter)
 - [ ] Implement in order: blocking → simple → complex
 - [ ] Test each fix individually
 - [ ] Run tests, type checks, formatting, linting (finishing-a-development-branch)
 - [ ] Push updates
-- [ ] Summarize changes and ask for next action
+- [ ] Report every item and the tests you ran
 
 ## Response Tone Guidelines
 
 **Forbidden:**
 
-- "You're absolutely right!" / "Great point!" / "Thanks for..." (performative agreement)
+- "Great point!" / "Thanks for..." (performative agreement)
 - Implementing before verifying against codebase
-- Proceeding with unclear feedback
+- Implementing an item you do not understand
 
 **Required:**
 
 - Verify suggestions against codebase reality before implementing
 - Push back with technical reasoning if suggestion breaks things or violates YAGNI
-- Ask for clarification on ALL unclear items before implementing ANY items
+- Quote each unclear item back to whoever gave you this feedback to address (in a Batuta workspace, your recruiter) and leave it until answered
 - State fixes factually: "Fixed. [what changed]" or just show the code
 
 **YAGNI check:** If reviewer suggests "implementing properly", grep for actual usage. If unused, ask: "This endpoint isn't called. Remove it (YAGNI)?"
 
-**When wrong after pushing back:** "You were right - checked [X] and it does [Y]. Implementing now." No apology needed.
+**When wrong after pushing back:** "Checked [X]: it does [Y]. Implementing now." No apology needed.
 
 **External reviewers:** Check if technically correct for THIS codebase, works on all platforms, doesn't conflict with partner's prior decisions. If conflicts, discuss with partner first.
-
-**Signal discomfort pushing back:** "Strange things are afoot at the Circle K"
 
 ## Common Mistakes
 
@@ -173,7 +148,7 @@ Which would you like?"
 | Batch without testing        | One at a time, test each            |
 | Assuming reviewer is right   | Check if breaks things              |
 | Avoiding pushback            | Technical correctness > comfort     |
-| Partial implementation       | Clarify all items first             |
+| Guessing at an unclear item  | Quote it back to whoever gave you this feedback to address (in a Batuta workspace, your recruiter) |
 | Can't verify, proceed anyway | State limitation, ask for direction |
 
 ## Red Flags
@@ -182,13 +157,13 @@ Which would you like?"
 
 - Skip creating task list items for multi-item feedback
 - Implement without verifying against codebase
-- Proceed with unclear feedback
+- Implement an item you do not understand
 - Skip tests/linting/formatting before pushing
 
 **Always:**
 
 - Read all feedback completely first
-- Clarify unclear items before implementing
+- Put unclear items to whoever gave you this feedback to address (in a Batuta workspace, your recruiter)
 - Test each fix individually
 - Run full verification before pushing
-- Provide summary of changes to user
+- Report every item and its outcome
